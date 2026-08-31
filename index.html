@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Maafin Aku 🤍</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffd6e0, #f9a8bc, #fbcfe8);
+    color: #7a3047;
+}
+
+/* Background cahaya */
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: rgba(255,255,255,0.35);
+    border-radius: 50%;
+    filter: blur(80px);
+    top: -150px;
+    left: -100px;
+}
+
+/* Container utama */
+.container {
+    position: relative;
+    z-index: 2;
+    width: min(90%, 600px);
+    margin: 50px auto;
+    padding: 45px 30px;
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(15px);
+
+    border: 2px solid rgba(255,255,255,0.6);
+    border-radius: 35px;
+
+    box-shadow: 0 15px 50px rgba(173, 54, 92, 0.25);
+
+    animation: muncul 1.5s ease;
+}
+
+/* Judul */
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 10vw, 80px);
+    font-weight: normal;
+    color: #c74c73;
+    margin-bottom: 10px;
+    animation: turun 1.2s ease;
+}
+
+/* Hati */
+.big-heart {
+    font-size: 55px;
+    margin-bottom: 15px;
+    animation: heartbeat 1.2s infinite;
+}
+
+/* Garis dekorasi */
+.divider {
+    color: #e67898;
+    font-size: 25px;
+    margin: 20px 0;
+}
+
+/* Pesan */
+.message {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #71364a;
+    animation: fadeUp 2s ease;
+}
+
+.message strong {
+    display: block;
+    margin-top: 20px;
+    font-size: 19px;
+    color: #bd4e70;
+}
+
+/* Tombol */
+.buttons {
+    margin-top: 30px;
+    min-height: 130px;
+    position: relative;
+}
+
+button {
+    border: none;
+    padding: 15px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: linear-gradient(135deg, #f47da0, #e94d7c);
+    color: white;
+    box-shadow: 0 8px 20px rgba(233, 77, 124, 0.35);
+}
+
+#yesBtn:hover {
+    transform: scale(1.08);
+}
+
+#noBtn {
+    margin-top: 15px;
+    background: rgba(255,255,255,0.7);
+    color: #bd4e70;
+    border: 1px solid #f4a0b7;
+    position: relative;
+}
+
+/* Pesan setelah dimaafkan */
+.success {
+    display: none;
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 25px;
+
+    background: rgba(255,255,255,0.55);
+    animation: muncul 0.8s ease;
+}
+
+.success h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    color: #d34f78;
+    margin-bottom: 10px;
+}
+
+/* Bunga dekorasi */
+.flower {
+    position: fixed;
+    z-index: 1;
+    pointer-events: none;
+    animation: sway 4s ease-in-out infinite;
+}
+
+.tulip {
+    font-size: 100px;
+}
+
+.lily {
+    font-size: 90px;
+}
+
+.f1 {
+    left: 2%;
+    bottom: 3%;
+}
+
+.f2 {
+    right: 2%;
+    bottom: 5%;
+    animation-delay: 1s;
+}
+
+.f3 {
+    left: 3%;
+    top: 8%;
+    animation-delay: 2s;
+}
+
+.f4 {
+    right: 3%;
+    top: 10%;
+    animation-delay: 0.5s;
+}
+
+/* Kelopak jatuh */
+.petal {
+    position: fixed;
+    top: -50px;
+    z-index: 5;
+    pointer-events: none;
+    color: #f48baa;
+    animation: fall linear forwards;
+}
+
+/* Animasi */
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes turun {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.18);
+    }
+}
+
+@keyframes sway {
+    0%, 100% {
+        transform: rotate(-3deg);
+    }
+    50% {
+        transform: rotate(3deg);
+    }
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(500deg);
+        opacity: 0;
+    }
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+
+    .container {
+        margin: 25px auto;
+        padding: 35px 20px;
+    }
+
+    .tulip {
+        font-size: 65px;
+    }
+
+    .lily {
+        font-size: 60px;
+    }
+
+    .message {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Bunga dekorasi -->
+<div class="flower tulip f1">🌷</div>
+<div class="flower lily f2">🌸</div>
+<div class="flower lily f3">🌸</div>
+<div class="flower tulip f4">🌷</div>
+
+
+<!-- Konten utama -->
+<div class="container">
+
+    <div class="big-heart">🤍</div>
+
+    <h1>Maafin Aku Ya...</h1>
+
+    <div class="divider">──── ♡ ────</div>
+
+    <div class="message">
+
+        Aku tahu mungkin aku sudah membuat kamu
+        kecewa dan sakit hati.
+        <br><br>
+
+        Aku benar-benar menyesal atas semua
+        kesalahan yang sudah aku lakukan.
+        <br><br>
+
+        Aku gamau kehilangan kamu sayang, 
+        maaf kalo aku khilaf bilang kaya gtu.
+        aku mau kita kaya dulu lagi,
+        maafin aku yang bodoh ini ya sayang...
+        <br><br>
+
+        <strong>
+            Kamu mau kan baikan sama aku lagi? harus mau.
+            I still love you and always will. 🤍
+        </strong>
+
+    </div>
+
+    <div class="divider">──── ♡ ────</div>
+
+    <div class="buttons">
+
+        <button id="yesBtn" onclick="forgive()">
+            Aku Maafin 🤍
+        </button>
+
+        <br>
+
+        <button id="noBtn">
+            Gamau!! 😤
+        </button>
+
+    </div>
+
+
+    <!-- Pesan setelah tombol ditekan -->
+    <div class="success" id="success">
+
+        <h2>Makasiih Ya... 🥹🤍</h2>
+
+        <p>
+            Makasih karena sudah mau memaafkan aku.
+            <br><br>
+
+            Aku bakal berusaha jadi lebih baik
+            and nggak mengulangi kesalahan
+            yang sama lagi.
+            <br><br>
+
+            <strong>I can't stop loving you ♡</strong>
+        </p>
+
+        <div style="font-size: 50px; margin-top: 15px;">
+            🌷🤍🌸
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* Tombol maafin */
+function forgive() {
+
+    document.getElementById("success").style.display = "block";
+
+    // Membuat banyak hati
+    for (let i = 0; i < 35; i++) {
+        createHeart();
+    }
+
+    document.getElementById("success")
+        .scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+}
+
+
+/* Tombol masih ngambek bergerak */
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseenter", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+function moveButton() {
+
+    const x = Math.random() * 180 - 90;
+    const y = Math.random() * 80 - 40;
+
+    noBtn.style.transform =
+        `translate(${x}px, ${y}px)`;
+
+}
+
+
+/* Membuat hati */
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.innerHTML = "🤍";
+    heart.classList.add("petal");
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        Math.random() * 25 + 20 + "px";
+
+    heart.style.animationDuration =
+        Math.random() * 3 + 3 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+
+}
+
+
+/* Kelopak bunga jatuh otomatis */
+function createPetal() {
+
+    const petal = document.createElement("div");
+
+    petal.innerHTML = "🌸";
+    petal.classList.add("petal");
+
+    petal.style.left =
+        Math.random() * 100 + "vw";
+
+    petal.style.fontSize =
+        Math.random() * 18 + 12 + "px";
+
+    petal.style.animationDuration =
+        Math.random() * 5 + 5 + "s";
+
+    document.body.appendChild(petal);
+
+    setTimeout(() => {
+        petal.remove();
+    }, 10000);
+
+}
+
+
+/* Kelopak terus muncul */
+setInterval(createPetal, 700);
+
+</script>
+
+</body>
+</html>
